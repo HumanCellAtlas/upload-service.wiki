@@ -7,7 +7,6 @@ These instructions are aimed at people attempting to setup the Data Coordination
 * You have followed the `README.md` and setup your development environment.  `make` runs tests cleanly.
 * Familiarity with Amazon Web Services and the AWS Console.
 * An AWS account that has completed activation and setup billing.
-	* Complete the account activation.  Setup billing (Free Tier isn’t going to cut it).
 	* A VPC.
 		* I like to turn on “Auto Assign Public IP” for it’s subnet(s) so I can SSH in and debug things.
 * An IAM user:
