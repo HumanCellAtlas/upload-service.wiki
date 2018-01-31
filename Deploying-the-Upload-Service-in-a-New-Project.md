@@ -1,5 +1,3 @@
-# Deploying the Upload Service in a New Project
-
 These instructions are aimed at people attempting to setup the Data Coordination Platform (DCP) for project other than the Human Cell Atlas.
 
 ## Prerequisites
