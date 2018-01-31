@@ -26,15 +26,15 @@ These instructions are aimed at people attempting to setup the Data Coordination
 ## Decisions
 Decide upon a domain name for your DCP deployment.  The DCP contains several services that coordinate by finding each other under a central domain name, e.g. the Human Cell Atlas lives at `.data.humancellatlas.org` and has services including `ingest.data.humancellatlas.org` and `upload.data.humancellatlas.org`.  
 
-Decide upon the “stage” of your first deployment: `dev`, `staging` or `prod`.  The production (`prod`) deployment lives at the above addresses.  It is currently our convention the the pre-production deployments have the stage name inserted between the service name and the domain, e.g.: `ingest.staging.bogodata.org` and `upload.staging.bogodata.org`.   Not that DNS does not require you to create a new zone (SOA) for a subdomain such as this.  You can just provide hostnames like `upload.staging` in your CNAME records.
+Decide upon the “stage” of your first deployment: `dev`, `staging` or `prod`.  The production (`prod`) deployment lives at the above addresses.  It is currently our convention that the pre-production deployments have the stage name inserted between the service name and the domain, e.g.: `ingest.staging.bogodata.org` and `upload.staging.bogodata.org`.   Not that DNS does not require you to create a new zone (SOA) for a subdomain such as this.  You can just provide hostnames like `upload.staging` in your CNAME records.
 
-Once you have make the above decisions, you will need to source SSL certificate(s) for these domains.  I find it easiest to get a  free wildcard certificate for e.g. *.dev.bogodata.org from the AWS Certificate Manager (ACM).  If you don’t use ACM, you still need to import your certificate into it.
+Once you have made the above decisions, you will need to source SSL certificate(s) for these domains.  I find it easiest to get a free wildcard certificate for e.g. `*.dev.bogodata.org` from the AWS Certificate Manager (ACM).  If you don’t use ACM, you still need to import your certificate into it.
 
 Decide on a naming strategy (prefix) for the Upload Service S3 buckets.  This should generate globally unique names for each stage.
 
 Decide which AWS region you are going to use. 
 
-Decide what Amazon Machine Image (AMI) to use for your Batch workers that perform validation.  You need an ECS optimized AMI that has sufficient storage space for the size of the files you will be validating.  The HCA provides an AMI in `us-east-1` region that allocates a 1 TB volume for this purpose: `ami-f7a6ca8d` named `ecso-with-data-vol-v2`.  You can either:
+Decide what Amazon Machine Image (AMI) to use for your Batch workers that perform validation.  You need an ECS optimized AMI that has sufficient storage space for the size of the files you will be validating.  The HCA provides an AMI in `us-east-1` region that allocates a 1 TB volume for this purpose: `ami-f7a6ca8d` (`ecso-with-data-vol-v2`).  You can either:
 	* build your own AMI using the instructions in `validation/ami/README.md`
 	* use the aforementioned AMI if you are using region `us-east-1`
 	* copy that AMI to another region if you are using a different region (see [Copying an AMI - Amazon Elastic Compute Cloud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html)).
@@ -48,7 +48,7 @@ For the purposes of this document we will use the following answers to the above
 * AWS region `us-east-1`
 * AMI `ami-f7a6ca8d`
 
-Save the above information (except the AMI Id, you will use that later).  If you don’t already have secrets for this deployment, generate a long random string you can as the Ingest API key for this deployment.  In `config/deployment_secrets.dev` export this string as `INGEST_API_KEY`.  Finally, source this environment information into your shell:
+Save the above information (except the AMI Id, you will use that later) in `config/environment`.  If you don’t already have secrets for this deployment, generate a long random string you can as the Ingest API key and save it in `config/deployment_secrets.dev` as environment variable `INGEST_API_KEY`.  Finally, source this environment information into your shell:
 
 ```bash
 
@@ -67,7 +67,7 @@ source config/deployment_secrets.dev
 ```
 
 ## First Deploy
-Now you can deploy.  This process contains extra step on the first deployment.  For later deployments the process is much simpler and is described later in the document.
+Now you can deploy.  This process contains extra step on the first deployment.  For later deployments the process is much simpler and is described later in this document.
 
 ### Create Bucket and SNS Topic
 
@@ -91,7 +91,7 @@ make deploy
 
 ### Create Remaining Cloud Infrastructure
 
-Create custom domain name for API lambda, setup Batch for validation.
+Create a custom domain name for API lambda, setup Batch for validation.
 
 ```bash
 scripts/uploadctl -d staging setup --ami ami-f7a6ca8d --ec2-key-pair=my-key-pair
@@ -99,7 +99,7 @@ scripts/uploadctl -d staging setup --ami ami-f7a6ca8d --ec2-key-pair=my-key-pair
 
 ## Setup DNS
 
-Go to AWS Console -> Services -> API Gateway -> Custom Domain Names.  Find the “Target Domain Name” of your deployment.  Using whatever system you use to mange your DNS, add a CNAME or alias for `upload.dev.dcp.my.org` that points to the `something.cloudfront.net` domain name you noted above.
+Go to AWS Console -> Services -> API Gateway -> Custom Domain Names.  Find the “Target Domain Name” of your deployment.  Using whatever system you use to mange your DNS, add a CNAME or alias for `upload.dev.bogodata.org` that points to the `something.cloudfront.net` domain name you noted above.
 
 Go get a coffee, a.k.a. wait the obligatory time for DNS changes to propagate, and then wait a lot longer for DNS negative caching to expire because you didn’t wait long enough and populated you cache with a miss. 
 
