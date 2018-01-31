@@ -21,7 +21,7 @@ These instructions are aimed at people attempting to setup the Data Coordination
 	* `jq`
 	* `envsubst` (Mac: `brew install gettext`, add `/usr/local/opt/gettext/bin` to your path.)
 	* Docker (e.g. Docker for Mac)
-* An SSL certificate.   See discussion in section “Configuration” below.
+* An SSL certificate.   See discussion in section “Decisions” below.
 
 ## Decisions
 Decide upon a domain name for your DCP deployment.  The DCP contains several services that coordinate by finding each other under a central domain name, e.g. the Human Cell Atlas lives at `.data.humancellatlas.org` and has services including `ingest.data.humancellatlas.org` and `upload.data.humancellatlas.org`.  
