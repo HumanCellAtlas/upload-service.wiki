@@ -127,7 +127,7 @@ The `hca` script that is installed may be renamed to something else without affe
 There are several ways we can test to see that things are working correctly, without having to integrate with the Ingest Service.
 
 ### Testing the Upload API
-You already say that pointing a web browser at `http://upload.dev.bogodata.org` should show the API browser. 
+You already saw that pointing a web browser at `http://upload.dev.bogodata.org` should show the API browser. 
 
 You can also just talk directly to the API with, e.g. curl:
 ```bash
@@ -138,7 +138,7 @@ curl https://upload.dev.bogodata.org/v1/area/x
 }
 ```
 
-Finally, there is a script that exercises most of the API endpoints:
+Finally, there is a script that exercises most of the API endpoints.  It cleans up after itself so is save to run in any deployment:
 
 ```bash
 scripts/demo.sh dev
