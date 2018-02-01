@@ -78,8 +78,6 @@ scripts/uploadctl -d staging setup slack-feed
 
 ### Create the 2 Lambdas
 
-::*TODO: find-missing-wheels*::
-
 Deploy the `upload-api` and `checksum-daemon` Lambdas:
 
 ```bash
