@@ -83,6 +83,9 @@ Deploy the `upload-api` and `checksum-daemon` Lambdas:
 ```bash
 # This command is very noisy.  Accept the policies and ignore the warnings.
 make deploy
+
+# Deploying creates a lot of temporary files which clutter up your Git repo.  You can clean them up with:
+make clobber
 ```
 
 ### Create Remaining Cloud Infrastructure
