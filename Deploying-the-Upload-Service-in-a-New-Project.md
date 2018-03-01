@@ -49,7 +49,7 @@ Decide what Amazon Machine Image (AMI) to use for your Batch workers that perfor
  * use the aforementioned AMI if you are using region `us-east-1`
  * copy that AMI to another region if you are using a different region (see [Copying an AMI - Amazon Elastic Compute Cloud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html)).
 
-::Decide where to store your Terraform state.::
+Create an S3 bucket where you wish to store your terraform state.   The HCA uses buckets named with the convention `org-humancellatlas-<account_number>-terraform.  Create this bucket.
 
 
 ## Configuration
@@ -59,7 +59,7 @@ For the purposes of this document we will use the following answers to the above
 * S3 bucket prefix`org-bogodata-`
 * AWS region `us-east-1`
 * AMI `ami-f7a6ca8d`
-* ::TERRAFORM_STATE_BUCKET::
+* TERRAFORM_STATE_BUCKET=org-bogodata-1-terraform
 
 Save the above information (except the AMI Id, you will use that later) in `config/environment`.  If you don’t already have secrets for this deployment, generate a long random string you can as the Ingest API key and save it in `config/deployment_secrets.dev` as environment variable `INGEST_API_KEY`.  Finally, source this environment information into your shell:
 
@@ -95,7 +95,7 @@ You only need to perform these steps one, not on each deploy.
 ```bash
 # Initialize Terraform
 cd terraform/envs/dev
-export TERRAFORM_STATE_BUCKET=FOO
+export TERRAFORM_STATE_BUCKET=org-bogodata-1-terraform
 make init
 # Create service-linked-roles that Terraform cannot do
 aws iam create-service-linked-role --aws-service-name spot.amazonaws.com
@@ -215,4 +215,11 @@ After the first time, just do the following:
 ```bash
 # This command is very noisy.  You can ignore the warnings.
 make deploy
+```
+
+## Teardown
+To remove all of this infrastructure:
+
+```bash
+scripts/uploadctl -d dev teardown
 ```
