@@ -40,9 +40,10 @@ Decide on a naming strategy (prefix) for the Upload Service S3 buckets.  This sh
 Decide which AWS region you are going to use. 
 
 Decide what Amazon Machine Image (AMI) to use for your Batch workers that perform validation.  You need an ECS optimized AMI that has sufficient storage space for the size of the files you will be validating.  The HCA provides an AMI in `us-east-1` region that allocates a 1 TB volume for this purpose: `ami-f7a6ca8d` (`ecso-with-data-vol-v2`).  You can either:
-	* build your own AMI using the instructions in `validation/ami/README.md`
-	* use the aforementioned AMI if you are using region `us-east-1`
-	* copy that AMI to another region if you are using a different region (see [Copying an AMI - Amazon Elastic Compute Cloud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html)).
+
+  * build your own AMI using the instructions in `validation/ami/README.md`
+  * use the aforementioned AMI if you are using region `us-east-1`
+  * copy that AMI to another region if you are using a different region (see [Copying an AMI - Amazon Elastic Compute Cloud](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html)).
 
 
 ## Configuration
