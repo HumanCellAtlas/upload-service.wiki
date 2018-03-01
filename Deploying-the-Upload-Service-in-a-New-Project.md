@@ -24,7 +24,14 @@ These instructions are aimed at people attempting to setup the Data Coordination
 ## Decisions
 Decide upon a domain name for your DCP deployment.  The DCP contains several services that coordinate by finding each other under a central domain name, e.g. the Human Cell Atlas lives at `.data.humancellatlas.org` and has services including `ingest.data.humancellatlas.org` and `upload.data.humancellatlas.org`.  
 
-Decide upon the “stage” of your first deployment: `dev`, `staging` or `prod`.  The production (`prod`) deployment lives at the above addresses (e.g. for the HCA it is `upload.data.humancellatlas.org`).  It is currently our convention that the pre-production deployments have the stage name inserted between the service name and the domain, e.g.: `ingest.staging.data.humancellatlas.org` and `upload.staging.data.humancellatlas.org`.   Not that DNS does not require you to create a new zone (SOA) for a subdomain such as this.  You can just provide hostnames like `upload.staging` in your CNAME records.
+Decide upon the “stage” of your first deployment: `dev`, `staging` or `prod`.  The production (`prod`) deployment lives at the above addresses (e.g. for the HCA it is `upload.data.humancellatlas.org`).  It is currently our convention that the pre-production deployments have the stage name inserted between the service name and the domain, e.g.:
+
+    ingest.dev.data.humancellatlas.org
+    upload.dev.data.humancellatlas.org
+    ingest.staging.data.humancellatlas.org
+    upload.staging.data.humancellatlas.org
+
+Note that DNS does not require you to create a new zone (SOA) for a subdomain such as this.  You can just provide hostnames like `upload.staging` in your CNAME records.
 
 Once you have made the above decisions, you will need to source SSL certificate(s) for these domains.  I find it easiest to get a free wildcard certificate for e.g. `*.dev.data.humancellatlas.org` from the AWS Certificate Manager (ACM).  If you don’t use ACM, you still need to import your certificate into it.
 
