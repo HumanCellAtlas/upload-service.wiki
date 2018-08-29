@@ -328,7 +328,7 @@ scripts/deploy.sh
 To undo all this configuration, `terraform destroy` gets rid of most things, but there is a little extra work to do:’
 * Empty your buckets first. Terraform can’t delete non-empty buckets. 
 * Delete the DNS record.
-* Delete the API Gateway Custom Domain Name, ::and API Gateway::.
+* Delete the API Gateway Custom Domain Name and API Gateway.
 * `terraform destroy`
 * If you are going to repeat this exercise, *really* delete your secrets, otherwise Terraform gets confused.  Find out the ARN of each of your secrets (deleted or otherwise) then:
 ```
