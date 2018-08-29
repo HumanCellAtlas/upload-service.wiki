@@ -9,7 +9,7 @@
 * Pick Deployment Stage
 * Create SSL Certificate
 * Pick AWS Region
-* Create VPC
+* Pick VPC CIDR Block
 * Create EC2 Key Pair
 * Create AMI for Batch Validation Workers
 * Create Checksummer Docker Image
@@ -101,16 +101,8 @@ Decide which AWS region you are going to use.   Note that some work is already d
 
 Actually, looking at the Terraform config (`modules/database/database.tf`), today only `us-east-1` is supported.
 
-## Create VPC [A]
-If you do not already have one, you need to setup a VPC to host the Upload Service.  As a best practice, we do not use the default VPC created for an account.
-
-* Create a VPC.  Note down the VPC ID.
-* Find the ID of the default security group for the VPC (we use this in AWS Batch configuration).
-* Create subnets in availability zones us-east-1a, us-east-1b, us-east-1c and us-east-1d.  I like to turn on "Auto Assign Public IP” for each subnet to make it easier to SSH in and debug things.
-* Create an Internet Gateway and attach it to the VPC.   You might need to add this route to your VPC’s route table:
-```
-0.0.0.0/0		<id-of-internet-gateway>
-```
+## Pick VPC CIDR Block [A]
+The Upload Service Terraform configuration will create a VPC for you, but you must select the IP address range for the VPC network in CIDR format, e.g. `172.16.0.0/16`.  You must pick a network that does not overlap with any of the other VPCs in your account.
 
 ## Create EC2 Key Pair [*]
 Setup an EC2 key pair.  This key pair will be used when booting Batch workers, and may be used to log in to them to debug them.  Either create a key pair or upload a public SSH key to AWS Console -> Services -> EC2 -> Key Pairs.  I suggest naming your key pair `upload-<stage>`, e.g. `upload-demo`.
@@ -140,7 +132,7 @@ So far in our example we have gathered the following information:
 * Bucket prefix: `org-bogodata-upload-`
 * Deployment Stage: `demo`
 * AWS Region: `us-east-1`
-* VPC ID: `vpc-xxxxxxxxxxxxxxxx`
+* VPC CIDR Block: `172.16.0.0/16`
 * Default VPC Security Group ID: `sg-xxxxxxxxxxxxxxxxx`
 * Key pair for batch workers: `upload-demo`
 * validation cluster AMI ID:  `ami-f7a6ca8d`
@@ -198,7 +190,7 @@ terraform {
 
   backend "s3" {
     bucket  = "org-bogodata-upload-infra"            // <----
-    key     = "terraform/envs/dev/state.tfstate"
+    key     = "terraform/envs/demo/state.tfstate"
     encrypt = true
     region  = "us-east-1"                            // <----
     profile = "bogodata"                             // <----
@@ -231,13 +223,16 @@ make upload-vars
 ## Terraform
 Terraforming needs to be broken into a couple of steps the first time, as follows.
 
-First, create a bucket to use to deploy Lambdas, and setup the database server and database:
+First, create the VPC, a bucket to use to deploy Lambdas, and setup the database server and database:
 
 ```bash
 cd terraform/envs/demo
 
-# boots the database server
-terraform apply --target=module.upload-service.aws_s3_bucket.lambda_area_bucket --target=module.upload-service.module.upload-service-database.aws_secretsmanager_secret_version.database-secrets
+# Preload data used in calculations
+terraform apply --target=data.aws_availability_zones.available
+
+# Create VPC, bucket, boot database server, store database secrets
+terraform apply --target=module.upload-service.module.upload-vpc.null_resource.vpc --target=module.upload-service.aws_s3_bucket.lambda_area_bucket --target=module.upload-service.module.upload-service-database.aws_secretsmanager_secret_version.database-secrets
 
 # Migrate the database (create tables)
 cd ../../..
