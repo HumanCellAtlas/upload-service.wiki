@@ -231,8 +231,11 @@ cd terraform/envs/demo
 # Preload data used in calculations
 terraform apply --target=data.aws_availability_zones.available
 
-# Create VPC, bucket, boot database server, store database secrets
-terraform apply --target=module.upload-service.module.upload-vpc.null_resource.vpc --target=module.upload-service.aws_s3_bucket.lambda_area_bucket --target=module.upload-service.module.upload-service-database.aws_secretsmanager_secret_version.database-secrets
+# Create VPC
+terraform apply --target=module.upload-service.module.upload-vpc.null_resource.vpc
+
+# Create bucket, boot database server, store database secrets
+terraform apply --target=module.upload-service.aws_s3_bucket.lambda_area_bucket --target=module.upload-service.module.upload-service-database.aws_secretsmanager_secret_version.database-secrets
 
 # Migrate the database (create tables)
 cd ../../..
